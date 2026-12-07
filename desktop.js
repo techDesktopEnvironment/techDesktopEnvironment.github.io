@@ -403,7 +403,7 @@ const virtualFs = {
   Desktop: { 'Welcome.txt': { type: 'file', content: 'Welcome to tDE Moonlight.' } },
   Documents: { 'Projects': { 'techOS': { 'README.txt': { type: 'file', content: 'techOS is the operating system. tDE is the desktop environment.' }, 'Roadmap.txt': { type: 'file', content: 'Wayland-first · Qt 6 · modular desktop' } } }, 'Notes.txt': { type: 'file', content: 'A familiar desktop, made for Linux.' } },
   Downloads: { 'tDE-Moonlight.tar.gz': { type: 'file', content: 'Archive · 24.8 MB' }, 'Wallpaper.svg': { type: 'file', content: 'SVG image · Moonlight wallpaper' } },
-  Pictures: { 'Wallpapers': { 'Moonlight.svg': { type: 'file', content: 'Current desktop wallpaper' } }, 'Mockups': { 'Desktop.png': { type: 'file', content: 'Desktop interface mockup' }, 'ControlPanel.png': { type: 'file', content: 'Control panel mockup' } } },
+  Pictures: { 'Wallpapers': { 'Moonlight.jpg': { type: 'file', content: 'JPEG image · Moonlight wallpaper' }, 'Dusk.jpg': { type: 'file', content: 'JPEG image · Dusk wallpaper' }, 'Aurora.jpg': { type: 'file', content: 'JPEG image · Aurora wallpaper' } }, 'Mockups': { 'Desktop.png': { type: 'file', content: 'Desktop interface mockup' }, 'ControlPanel.png': { type: 'file', content: 'Control panel mockup' } } },
   Videos: { 'tDE Preview.mp4': { type: 'file', content: 'Video · 02:31' } },
   Music: { 'Ambient.ogg': { type: 'file', content: 'Audio · 03:42' } }
 };

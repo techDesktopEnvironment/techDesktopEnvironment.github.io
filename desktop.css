@@ -31,7 +31,14 @@
 .fastfetch-result{white-space:pre;overflow-x:auto;overflow-y:hidden;overflow-wrap:normal}
 .fastfetch-logo{color:var(--accent-color,#d532e8)}
 .fastfetch-info{color:#d1cbd8}
-.wallpaper{background-image:url("assets/tde-moonlight-wallpaper.svg?v=2");background-size:cover;background-position:center}
+.wallpaper{background:#060607;transition:filter .6s ease}
+.wallpaper-glow,.wallpaper-grain{display:none}
+.wp-layer{position:absolute;inset:0;display:block;background-size:cover;background-position:center;opacity:0;z-index:0;transition:opacity 0s linear 1.3s}
+.wp-moonlight{background-image:url("assets/wallpaper-moonlight.jpg?v=3")}
+.wp-dusk{background-image:url("assets/wallpaper-dusk.jpg?v=3")}
+.wp-aurora{background-image:url("assets/wallpaper-aurora.jpg?v=3")}
+.desktop:not([data-wallpaper="dusk"]):not([data-wallpaper="aurora"]) .wp-moonlight,.desktop[data-wallpaper="dusk"] .wp-dusk,.desktop[data-wallpaper="aurora"] .wp-aurora{opacity:1;z-index:1;transition:opacity 1.3s ease-in-out}
+@media(prefers-reduced-motion:reduce){.wp-layer,.desktop .wp-layer{transition:none!important}}
 .acrylic{backdrop-filter:blur(var(--acrylic-blur,30px)) saturate(135%);-webkit-backdrop-filter:blur(var(--acrylic-blur,30px)) saturate(135%)}
 .window{font-size:calc(14px * var(--ui-scale,1))}
 .window-titlebar,.control-panel,.app-menu,.power-card,.users-card{animation:glass-arrive var(--motion-speed,260ms) cubic-bezier(.2,.8,.2,1) both}
@@ -68,8 +75,6 @@
 .toggle.on{background:var(--accent-color,#d532e8)!important}
 .topbar-pill:active,.status-pill:active,.power-button:active{transform:scale(.97)}
 .power-grid button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0002}
-.desktop[data-wallpaper="aurora"] .wallpaper{background-image:url("assets/wallpaper-aurora.svg?v=1")}
-.desktop[data-wallpaper="dusk"] .wallpaper{background-image:url("assets/wallpaper-dusk.svg?v=1")}
 .desktop[data-theme="light"]{color:#241f2c}
 .desktop[data-theme="light"] .wallpaper{filter:brightness(1.42) saturate(.72)}
 .desktop[data-theme="light"] .acrylic{--glass:rgba(224,222,230,.78);--glass-deep:rgba(223,221,228,.82);--glass-light:rgba(245,243,248,.82);--muted:rgba(37,32,45,.68);color:#241f2c;border-color:rgba(30,25,40,.16);box-shadow:0 12px 42px #24152b22,inset 0 1px #ffffff90}
