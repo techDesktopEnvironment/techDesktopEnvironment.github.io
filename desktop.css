@@ -68,8 +68,8 @@
 .toggle.on{background:var(--accent-color,#d532e8)!important}
 .topbar-pill:active,.status-pill:active,.power-button:active{transform:scale(.97)}
 .power-grid button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0002}
-.desktop[data-wallpaper="aurora"] .wallpaper{filter:hue-rotate(43deg) saturate(.82)}
-.desktop[data-wallpaper="dusk"] .wallpaper{filter:hue-rotate(-35deg) saturate(.72) brightness(.88)}
+.desktop[data-wallpaper="aurora"] .wallpaper{background-image:url("assets/wallpaper-aurora.svg?v=1")}
+.desktop[data-wallpaper="dusk"] .wallpaper{background-image:url("assets/wallpaper-dusk.svg?v=1")}
 .desktop[data-theme="light"]{color:#241f2c}
 .desktop[data-theme="light"] .wallpaper{filter:brightness(1.42) saturate(.72)}
 .desktop[data-theme="light"] .acrylic{--glass:rgba(224,222,230,.78);--glass-deep:rgba(223,221,228,.82);--glass-light:rgba(245,243,248,.82);--muted:rgba(37,32,45,.68);color:#241f2c;border-color:rgba(30,25,40,.16);box-shadow:0 12px 42px #24152b22,inset 0 1px #ffffff90}
