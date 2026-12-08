@@ -185,6 +185,41 @@ function syncQuickTile(button, key, enabled) {
   if (copy) copy.textContent = states[key];
 }
 
+
+function closeTdeWindows() {
+  windows.forEach(win => { win.hidden = true; win.classList.remove('minimized'); });
+}
+function showSessionScreen(mode = 'lock') {
+  closeOverlays();
+  closeTdeWindows();
+  let screen = byId('session-screen');
+  if (!screen) {
+    screen = document.createElement('section');
+    screen.id = 'session-screen';
+    screen.innerHTML = '<div class="session-card"><div class="session-brand">t<span>DE</span></div><div class="session-time" id="session-time"></div><div class="session-date" id="session-date"></div><div class="session-avatar">T</div><div class="session-user">Tech Entertainment</div><div class="session-state" id="session-state"></div><button id="session-action" type="button">Unlock</button><div class="session-hint">tDE Moonlight</div></div>';
+    const style = document.createElement('style');
+    style.textContent = '#session-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 18% 10%,#57306d 0,transparent 42%),radial-gradient(ellipse at 85% 90%,#25234e 0,transparent 45%),linear-gradient(135deg,#090811,#17101f 55%,#090a13);color:#fff;font-family:Inter,system-ui,sans-serif}#session-screen .session-card{width:min(420px,100%);padding:36px 28px 25px;text-align:center;border:1px solid #ffffff24;border-radius:24px;background:#ffffff0d;backdrop-filter:blur(28px);box-shadow:0 24px 80px #0008}#session-screen .session-brand{font-size:18px;font-weight:700;letter-spacing:.18em;color:#e9b5ff}#session-screen .session-brand span{color:#fff}#session-screen .session-time{margin-top:24px;font-size:clamp(54px,13vw,76px);font-weight:300;letter-spacing:-.06em;font-variant-numeric:tabular-nums}#session-screen .session-date{margin-top:2px;color:#ffffffad;font-size:14px}#session-screen .session-avatar{width:72px;height:72px;margin:32px auto 10px;display:grid;place-items:center;border-radius:50%;font-size:30px;background:linear-gradient(135deg,#9e53c9,#e17ccf);box-shadow:0 8px 30px #a84cc955}#session-screen .session-user{font-size:15px;font-weight:600}#session-screen .session-state{margin:8px 0 20px;color:#ffffffa8;font-size:12px}#session-screen #session-action{width:100%;padding:13px 18px;border-radius:12px;background:linear-gradient(100deg,#a84bd0,#d75dbd);color:white;font-weight:650}#session-screen #session-action:hover{filter:brightness(1.12)}#session-screen .session-hint{margin-top:20px;color:#ffffff66;font-size:10px;letter-spacing:.12em;text-transform:uppercase}';
+    document.head.append(style);
+    document.body.append(screen);
+    byId('session-action').addEventListener('click', () => {
+      if (screen.dataset.mode === 'shutdown') { screen.remove(); location.reload(); return; }
+      screen.remove();
+      const about = byId('window-about'); if (about) { about.hidden = false; focusWindow(about); }
+    });
+  }
+  screen.dataset.mode = mode;
+  byId('session-state').textContent = mode === 'shutdown' ? 'The tDE session is shut down.' : mode === 'logout' ? 'You have been logged out.' : mode === 'hibernate' ? 'Session paused · tap to resume' : 'Session locked · tap to unlock';
+  byId('session-action').textContent = mode === 'shutdown' ? 'Start tDE' : mode === 'logout' ? 'Sign in' : 'Unlock';
+  const tick = () => {
+    if (!byId('session-screen')) return;
+    const now = new Date();
+    byId('session-time').textContent = new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(now);
+    byId('session-date').textContent = new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(now);
+  };
+  tick();
+  if (!screen._clockTimer) screen._clockTimer = setInterval(tick,15000);
+}
+
 document.addEventListener('click', event => {
   const openTarget = event.target.closest('[data-open]');
   if (openTarget) {
@@ -199,10 +234,17 @@ document.addEventListener('click', event => {
   if (event.target.closest('#power-button') || event.target.closest('[data-open-power]')) { if (!byId('power-menu').hidden) closeOverlays(); else openOverlay('power-menu'); return; }
   if (event.target.closest('#app-menu-close') || event.target.closest('[data-close-overlay]') || event.target === scrim) { closeOverlays(); return; }
   if (event.target.closest('[data-power-back]')) { byId('power-logout').hidden = true; byId('power-main').hidden = false; return; }
-  if (event.target.closest('[data-power-action="Log out"]') && !byId('power-logout').hidden) { closeOverlays(); showToast('Log out selected · demo only'); return; }
+  if (event.target.closest('[data-power-action="Log out"]') && !byId('power-logout').hidden) { showSessionScreen('logout'); return; }
   if (event.target.closest('[data-power-action="Log out"]')) { byId('power-main').hidden = true; byId('power-logout').hidden = false; return; }
   const powerAction = event.target.closest('[data-power-action]');
-  if (powerAction) { const action = powerAction.dataset.powerAction; closeOverlays(); showToast(`${action} selected · demo only`); return; }
+  if (powerAction) {
+    const action = powerAction.dataset.powerAction;
+    if (action === 'Restart') { closeOverlays(); closeTdeWindows(); location.reload(); return; }
+    if (action === 'Shutdown') { showSessionScreen('shutdown'); return; }
+    if (action === 'Suspend') { showSessionScreen('lock'); return; }
+    if (action === 'Hibernate') { showSessionScreen('hibernate'); return; }
+    return;
+  }
   const tile = event.target.closest('[data-toggle-tile]');
   if (tile) {
     const key = tile.dataset.toggleTile;
