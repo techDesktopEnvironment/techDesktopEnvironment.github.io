@@ -129,13 +129,7 @@ const settingPages = {
     { title: 'Acrylic blur', desc: () => `${prefs.blur}px`, type: 'range', key: 'blur', min: 0, max: 40, step: 2 },
     { title: 'Animation speed', desc: () => `${prefs.animation}%`, type: 'range', key: 'animation', min: 0, max: 100, step: 5 }
   ] },
-  about: { title: 'About tDE', subtitle: 'Desktop environment information', icon: 'ⓘ', rows: [
-    { title: 'Operating system', desc: () => 'techOS · Debian-based', type: 'info' },
-    { title: 'Desktop environment', desc: () => 'techDesktopEnvironment (tDE)', type: 'info' },
-    { title: 'Interface toolkit', desc: () => 'Qt 6 · Qt Quick', type: 'info' },
-    { title: 'Display protocol', desc: () => 'Wayland-first', type: 'info' },
-    { title: 'Project status', desc: () => 'Early development', type: 'info' }
-  ] }
+  about: { title: 'About tDE', subtitle: 'The desktop, its technology and project details', icon: 'ⓘ', rows: [] }
 };
 
 function controlFor(row) {
@@ -154,6 +148,11 @@ function renderSettings(page) {
   const panel = byId('settings-page');
   panel.dataset.page = page;
   document.querySelectorAll('.settings-nav').forEach(button => button.classList.toggle('selected', button.dataset.settingsPage === page));
+  if (page === 'about') {
+    const logo = '<span class="about-brand-mark"><i></i><b>t</b><em>DE</em></span>';
+    panel.innerHTML = `<section class="settings-about-hero">${logo}<div class="settings-about-copy"><span class="about-kicker">TECH DESKTOP ENVIRONMENT</span><h1>tDE Moonlight</h1><p>A modern, modular desktop experience with a calm, expressive interface.</p><div class="about-chips"><span>Moonlight edition</span><span>Early development</span><span>Web preview</span></div></div></section><section class="about-section"><h3>Project overview</h3><p class="about-intro">techDesktopEnvironment is an in-development desktop environment concept. This interactive website demonstrates its visual shell and simulated applications; it is not a running Linux desktop session.</p><div class="about-info-grid"><article><small>Project</small><b>techDesktopEnvironment</b><span>Short name · tDE</span></article><article><small>Edition</small><b>Moonlight</b><span>Dark, acrylic-inspired interface</span></article><article><small>Interface concept</small><b>Qt 6 · Qt Quick</b><span>Planned native toolkit</span></article><article><small>Display direction</small><b>Wayland-first</b><span>Project design goal</span></article><article><small>Current build</small><b>Web preview</b><span>Browser-based simulation</span></article><article><small>Project status</small><b>Early development</b><span>Features and specifications may change</span></article></div></section><section class="about-section about-device"><h3>This session</h3><div class="about-device-row"><span>Display resolution</span><b>${screen.width} × ${screen.height}</b></div><div class="about-device-row"><span>Viewport size</span><b>${innerWidth} × ${innerHeight}</b></div><div class="about-device-row"><span>Browser</span><b>${navigator.userAgent.includes('Android') ? 'Android WebView / browser' : 'Web browser'}</b></div><div class="about-device-row"><span>Colour scheme</span><b>${prefs.theme === 'dark' ? 'Dark' : 'Light'}</b></div></section><footer class="about-actions"><a href="https://github.com/techmediaYT/techDesktopEnvironment" target="_blank" rel="noreferrer">Source code <span>↗</span></a><span>Developed by tCorporation</span><span>© techDesktopEnvironment</span></footer>`;
+    return;
+  }
   panel.innerHTML = `<div class="settings-page-head"><span class="settings-page-icon">${config.icon}</span><div><h2>${config.title}</h2><p>${config.subtitle}</p></div></div>${config.rows.map((row,index) => `<div class="settings-row"><span class="row-icon">${['⌁','▤','▱','⌖'][index%4]}</span><div class="setting-copy"><b>${row.title}</b><small>${row.desc()}</small></div>${controlFor(row)}</div>`).join('')}`;
   panel.querySelectorAll('.setting-range input').forEach(input => input.addEventListener('input', () => {
     prefs[input.dataset.settingRange] = Number(input.value); savePrefs(); applyPrefs();
